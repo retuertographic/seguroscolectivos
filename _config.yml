@@ -1,0 +1,43 @@
+# Web nicho de Retuerto y Asociados: seguros colectivos.
+# Misma estética y maquetación que la web matriz (retuertoyasociados.com); solo cambian la portada y el blog.
+# Todo lo demás (menú, pie, botones) enlaza a la web matriz, definida en «matriz».
+#
+# Dominio propio (con el archivo CNAME). Para volver a la dirección de GitHub:
+#   url: "https://retuertographic.github.io"
+#   baseurl: "/seguroscolectivos"
+url: "https://seguroscolectivos.org"
+baseurl: ""
+
+# Web matriz: destino de todos los enlaces del menú, del pie y de los botones que no son de esta web.
+matriz: "https://retuertoyasociados.com"
+
+# Sin tema: la web lleva su propio CSS (assets/styles.css, el mismo que la matriz).
+theme: null
+
+# Fechas en hora de Canarias. Los artículos con fecha futura no se publican hasta su día:
+# la tarea diaria .github/workflows/publicar-articulos.yml reconstruye la web cuando toca.
+timezone: Atlantic/Canary
+future: false
+
+# Artículos del blog, con su fecha de publicación en el campo date.
+collections:
+  actualidad:
+    output: true
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github
+
+# Valores por defecto de los artículos del blog.
+defaults:
+  - scope:
+      path: ""
+      type: "actualidad"
+    values:
+      layout: "articulo"
+      lang: "es"
+      categoria: "Seguros colectivos"
+      pie_asegurado: false

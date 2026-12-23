@@ -1,0 +1,30 @@
+---
+layout: "pagina"
+lang: "es"
+title: "Blog de los seguros colectivos | Retuerto y Asociados, Correduría de Seguros"
+description: "Artículos prácticos para empresas, trabajadores y asociaciones: seguro de convenio, salud y vida para la plantilla, precios, fiscalidad, altas y bajas."
+activo: "blog/"
+actualizado: 2026-12-23
+---
+{% include iconos.html %}<main>
+
+<div class="page-head con-foto"><picture class="foto-fondo"><img src="../assets/img/col-blog-cab-1280.webp" srcset="../assets/img/col-blog-cab-768.webp 768w, ../assets/img/col-blog-cab-1280.webp 1280w, ../assets/img/col-blog-cab-1920.webp 1920w" sizes="100vw" width="1920" height="800" alt="" style="object-position:55% 30%" fetchpriority="high" decoding="async"></picture><div class="wrap">
+  <div class="crumbs"><a href="../index.html">Inicio</a><span>/</span>Blog</div>
+  <h1>Blog de los seguros colectivos</h1>
+  <p>Lo que conviene saber para proteger a tu equipo: qué exige el convenio, cuánto cuesta y cómo gestionar la póliza.</p>
+</div></div>
+<section><div class="wrap">
+  <div class="grid g3" data-lote="12">{% include ultimos-articulos.html lang="es" n=200 solo_actualidad=true %}</div>
+  <div class="btn-par" style="margin-top:26px"><a class="btn btn-primary" href="../index.html#presupuesto">Pedir presupuesto {{ i_flecha }}</a><a class="btn btn-ghost" href="{{ site.matriz }}/blog/">Más artículos sobre seguros en Retuerto y Asociados {{ i_flecha }}</a></div>
+</div></section>
+<section class="tight"><div class="wrap"><div class="panel">
+  <h2>¿Te resolvemos una duda concreta?</h2>
+  <p>Escríbenos y te contestamos sin tecnicismos.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="../index.html#presupuesto">{{ i_correo }}Pedir presupuesto</a>
+    <a class="btn btn-line" href="tel:+34922235203">{{ i_tel }}922 235 203</a>
+    <a class="btn btn-line" href="https://wa.me/34667420381" target="_blank" rel="noopener">{{ i_wa }}WhatsApp</a>
+  </div>
+</div></div></section>
+
+</main>

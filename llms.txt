@@ -1,0 +1,25 @@
+---
+layout: null
+sitemap: false
+---
+{%- assign base = site.url | append: site.baseurl -%}
+{%- assign arts = site.actualidad | where_exp: "d", "d.date <= site.time" | sort: "date" | reverse -%}
+# Seguros colectivos · Retuerto y Asociados, Correduría de Seguros
+
+> Web especializada en los seguros colectivos de Retuerto y Asociados, correduría de seguros independiente con sede en Santa Cruz de Tenerife (Canarias, España), en activo desde 1992. Como corredores representamos al asegurado, no a la aseguradora: comparamos varias compañías y preparamos pólizas colectivas de salud, vida y accidentes, incluidas las que exige el convenio, para empresas, asociaciones y colectivos de todo el territorio nacional.
+
+- Web principal de la correduría, con todos sus seguros: {{ site.matriz }}/
+- Inscrita en el Registro Administrativo Especial de Mediadores de Seguros de la DGSFP con la clave J-2690.
+- Dirección: C/ Calderón de la Barca, Nº 2 of. 3, 38005 Santa Cruz de Tenerife.
+- Teléfonos: 922 235 203 y 922 254 798. WhatsApp: 667 420 381. Correo: info@retuertoyasociados.com.
+- La web informa de forma general sobre los seguros; las coberturas, exclusiones y precios concretos dependen de cada compañía y de cada póliza, y se confirman en un presupuesto personalizado.
+
+## Páginas
+
+- [Inicio]({{ base }}/): qué son y qué cubren los seguros colectivos, preguntas frecuentes y solicitud de presupuesto.
+- [Blog]({{ base }}/blog/): artículos sobre los seguros colectivos.
+
+## Artículos
+{% for p in arts %}
+- [{{ p.titulo }}]({{ base }}{{ p.url }}): {{ p.description }}
+{%- endfor %}

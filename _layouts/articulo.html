@@ -1,0 +1,35 @@
+---
+layout: "pagina"
+---
+{%- comment -%} Artículo del blog: cabecera con foto, migas, fecha, cuerpo, compartir y llamada a la acción.
+Front matter de cada artículo (en _actualidad/): title, description, date, permalink, imagen, imagen_alt,
+posicion (object-position de la foto de cabecera, opcional), categoria y titulo. {%- endcomment -%}
+{% include iconos.html %}{%- assign _img = site.baseurl | append: "/assets/img/" | append: page.imagen -%}
+<main>
+
+<div class="page-head con-foto"><picture class="foto-fondo"><img src="{{ _img }}-cab-1280.webp" srcset="{{ _img }}-cab-768.webp 768w, {{ _img }}-cab-1280.webp 1280w, {{ _img }}-cab-1920.webp 1920w" sizes="100vw" width="1920" height="800" alt="" style="object-position:{{ page.posicion | default: '60% 50%' }}" fetchpriority="high" decoding="async"></picture><div class="wrap">
+  <div class="crumbs"><a href="../../index.html">Inicio</a><span>/</span><a href="../">Blog</a><span>/</span>{{ page.titulo }}</div>
+  <h1>{{ page.titulo }}</h1>
+  <p>{{ page.categoria }}</p>
+  {% include fecha-articulo.html %}
+</div></div>
+<section><div class="wrap">
+  <div class="articulo-body">
+{{ content }}
+  </div>
+  <div class="articulo-pie">
+    {% include compartir.html %}
+    <a class="btn btn-ghost" href="../">Volver al blog {{ i_flecha }}</a>
+  </div>
+</div></section>
+<section class="tight"><div class="wrap"><div class="panel">
+  <h2>¿Te preparamos el seguro colectivo de tu equipo?</h2>
+  <p>Cuéntanos tu caso y te enviamos una comparativa a medida, sin compromiso y sin coste.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="../../index.html#presupuesto">{{ i_correo }}Pedir presupuesto</a>
+    <a class="btn btn-line" href="tel:+34922235203">{{ i_tel }}922 235 203</a>
+    <a class="btn btn-line" href="https://wa.me/34667420381" target="_blank" rel="noopener">{{ i_wa }}WhatsApp</a>
+  </div>
+</div></div></section>
+
+</main>

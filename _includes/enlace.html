@@ -1,0 +1,5 @@
+{%- comment -%} Enlace a otro artículo del blog solo si ya está publicado (si aún no, deja el texto sin enlace).
+Uso: {% include enlace.html a="que-son-los-seguros-colectivos" t="texto del enlace" %} {%- endcomment -%}
+{%- assign _ep = "/blog/" | append: include.a | append: "/" -%}
+{%- assign _ed = site.actualidad | where: "url", _ep | where_exp: "d", "d.date <= site.time" | first -%}
+{%- if _ed -%}<a href="{{ site.baseurl }}{{ _ep }}">{{ include.t }}</a>{%- else -%}{{ include.t }}{%- endif -%}
