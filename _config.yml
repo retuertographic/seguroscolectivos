@@ -11,6 +11,9 @@ baseurl: ""
 # Web matriz: destino de todos los enlaces del menú, del pie y de los botones que no son de esta web.
 matriz: "https://retuertoyasociados.com"
 
+# Contenedor de Google Tag Manager de esta web.
+gtm: "GTM-N9LDQ8J"
+
 # Sin tema: la web lleva su propio CSS (assets/styles.css, el mismo que la matriz).
 theme: null
 

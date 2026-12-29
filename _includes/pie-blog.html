@@ -1,0 +1,3 @@
+{%- comment -%} Columna del pie propia de esta web: títulos de los últimos artículos de su blog (en el idioma de la página). {%- endcomment -%}
+{%- assign _pb = site.actualidad | where_exp: "d", "d.date <= site.time" | where: "lang", include.lang | sort: "date" | reverse -%}
+<div><h4>{{ include.t }}</h4><ul class="foot-links">{% for a in _pb limit: 7 %}<li><a href="{{ site.baseurl }}{{ a.url }}"><span>{{ a.titulo }}</span></a></li>{% endfor %}</ul></div>
